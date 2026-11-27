@@ -3,6 +3,9 @@ const express=require("express")
 const mongoose=require("mongoose")
 const cors=require("cors")
 const dns = require('dns');
+const apiRouter = require("./Routes");
+
+
 // Use Google Public DNS to prevent querySrv ECONNREFUSED issues on Windows/ISPs
 dns.setServers(['8.8.8.8', '8.8.4.4']);
 
@@ -17,6 +20,9 @@ mongoose.connect('mongodb+srv://sreeraggr007_db_user:BqpGQ5MCQ9LDIWhO@projects.b
     console.log(err);
     
 })
+
+app.use("/api",apiRouter)
+
 
 //to set port
 app.listen(4000,()=>{

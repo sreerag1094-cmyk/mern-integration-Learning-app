@@ -1,4 +1,5 @@
 const userDb=require("../Models/userModel")
+const hashPassword = require("../Utilities/passwordUtilities")
 
 
 const register = async (req,res)=>{
@@ -19,11 +20,11 @@ const register = async (req,res)=>{
          return res.status(400).json({error:"Email already exist"})   
         }
 
-        //to add in database
+        //hashed password
+        const hashedPassword = await hashPassword(password)
 
-        const newUser= new userDb({
-            name,email,phone,password
-        }) 
+        //to add in database
+        const newUser= new userDb({name,email,phone,password:hashedPassword})
         const saved = await newUser.save()
         if(save){
             return res.status(200).json({message:"user created"})
@@ -40,5 +41,21 @@ const register = async (req,res)=>{
 }
 
 
+//user login
 
-module.exports = { register }
+const login = async(req,res)=>{
+    try {
+        
+    } catch (error) {
+        console.log(error)
+     res.status(error.status || 500).json({
+        error:error.message || "Internal Server Error"
+     })
+        
+    }
+
+}
+
+
+
+module.exports = { register , login }
