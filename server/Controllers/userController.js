@@ -1,5 +1,6 @@
 const userDb=require("../Models/userModel")
-const hashPassword = require("../Utilities/passwordUtilities")
+const {hashPassword,comparedPassword} = require("../Utilities/passwordUtilities")
+
 
 
 const register = async (req,res)=>{
@@ -45,6 +46,33 @@ const register = async (req,res)=>{
 
 const login = async(req,res)=>{
     try {
+        const {email,password}=req.body
+
+        //check email,password given
+        if (!email || !password) {
+            return res.status(400).json({
+                error:"all fields are required"
+            })
+            }
+        //check email already exist or not
+        const userExist = await userDb.findOne({email})
+        if (!userExist) {
+            return res.status(400).json({
+                error:"user not found"
+            }) }
+
+        //check password are same if user exists
+        const passwordMatch = await comparedPassword(password,userExist.password)
+        console.log(passwordMatch);
+        if (!passwordMatch) {
+            return res.status(400).json({
+                error:"password does not match"
+            })
+            
+        }
+        //is all okay 
+        return res.status(200).json({message:"user login sucessful",userExist})
+        
         
     } catch (error) {
         console.log(error)

@@ -8,4 +8,10 @@ const hashPassword = async (password) => {
     return hashedPassword;
 }
 
-module.exports = hashPassword
+const comparedPassword =async (password,hashedPassword)=>{
+    const passwordMatch = await bcrypt.compare(password,hashedPassword)
+    return passwordMatch;
+}
+
+
+module.exports = {hashPassword,comparedPassword}
