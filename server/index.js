@@ -4,6 +4,7 @@ const mongoose=require("mongoose")
 const cors=require("cors")
 const dns = require('dns');
 const apiRouter = require("./Routes");
+const cookieparser = require("cookie-parser")
 
 
 // Use Google Public DNS to prevent querySrv ECONNREFUSED issues on Windows/ISPs
@@ -12,6 +13,7 @@ dns.setServers(['8.8.8.8', '8.8.4.4']);
 const app=express()
 //middlewares
 app.use(express.json())
+app.use(cookieparser())
 
 //to connect database
 mongoose.connect('mongodb+srv://sreeraggr007_db_user:BqpGQ5MCQ9LDIWhO@projects.bs70egd.mongodb.net').then((res)=>{

@@ -1,4 +1,5 @@
 const userDb=require("../Models/userModel")
+const { createToken } = require("../Utilities/generateToken")
 const {hashPassword,comparedPassword} = require("../Utilities/passwordUtilities")
 
 
@@ -27,7 +28,12 @@ const register = async (req,res)=>{
         //to add in database
         const newUser= new userDb({name,email,phone,password:hashedPassword})
         const saved = await newUser.save()
-        if(save){
+        if(saved){
+            //token generation
+            const token = createToken(saved._id)
+            res.cookie("token",token)
+            // console.log(token,"token");
+            
             return res.status(200).json({message:"user created"})
         }
 
