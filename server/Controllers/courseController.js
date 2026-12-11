@@ -1,10 +1,15 @@
 const create = (req,res)=>{
 try {
+    
     const {title,description,duration,price}  = req.body
     if(!title || !description || !duration || !price){
         return res.status(400).json({error:"All Fields Are Required"})
     }
-
+    //image
+    if(!req.file){
+        return res.status(400).json({error:"image not found"
+    })
+    }
 
 
 
