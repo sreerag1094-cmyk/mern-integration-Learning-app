@@ -1,11 +1,12 @@
 //require cloudinary 
 const cloudinary = require('cloudinary').v2
+require('dotenv').config()
 
 //configuration cloudinary
 cloudinary.config({
-    cloud_name: "rbhfhfxw",
-    api_key: "487217867576795",
-    api_secret: "79NxHus2c0P6H2KMAFJbVJxW-i0"
+    cloud_name: process.env.CLOUD_NAME,
+    api_key: process.env.API_KEY,
+    api_secret: process.env.API_SECRETE
 })
 
 module.exports = cloudinary
