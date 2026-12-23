@@ -38,16 +38,12 @@ const register = async(req,res)=>{
 
 const login = async(req,res)=>{
   try {
-         const { email, password } = req.body
- 
+         const {email,password} = req.body
+         console.log(req.body,'body');
          //check email,password given
-         if (!email || !password) {
-             return res.status(400).json({
-                 error: "all fields are required"
-             })
-         }
+         if (!email || !password) {return res.status(400).json({error: "all fields are required"})}
          //check email already exist or not
-         const adminExist = await adminDb.findOne({ email })
+         const adminExist = await adminDb.findOne({email})
          if (!adminExist) {
              return res.status(400).json({
                  error: "admin not found"
@@ -55,7 +51,7 @@ const login = async(req,res)=>{
          }
  
          //check password are same if user exists
-         const passwordMatch = await comparedPassword(password, adminExist.password)
+         const passwordMatch = await comparedPassword(password,adminExist.password)
          console.log(passwordMatch);
          if (!passwordMatch) {
              return res.status(400).json({
@@ -65,13 +61,11 @@ const login = async(req,res)=>{
          }
          //cookies, create token generation
          const token = createToken(adminExist._id,"admin")
-         res.cookie("token", token)
+         res.cookie("Admin_token", token)
  
          //is all okay 
          return res.status(200).json({ message: "Admin login sucessful",adminExist})
- 
- 
-     } catch (error) {
+        } catch (error) {
          console.log(error)
          res.status(error.status || 500).json({
              error: error.message || "Internal Server Error"
@@ -84,7 +78,7 @@ const login = async(req,res)=>{
 //cookies delete after logout
 const logout = async(req,res)=>{
     try {
-        res.clearCookie("token")
+        res.clearCookie("Admin_token")
         res.status(200).json({
             message:"Logout Sucessful"
         })
