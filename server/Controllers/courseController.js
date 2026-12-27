@@ -25,7 +25,7 @@ const create = async (req, res) => {
 
         //new schema
         const newCourse = new courseDb({
-            title, description, duration, price, image:cloudinaryRes
+            title, description, duration, price, image: cloudinaryRes
         })
         //saving new course
         let savedCourse = await newCourse.save()
@@ -42,6 +42,38 @@ const create = async (req, res) => {
     }
 }
 
+const listcourses = async (req, res) => {
+    try {
+        const courseList = await courseDb.find();
+        //return courselist to display it
+        res.status(200).json(courseList)
+    } catch (error) {
+        console.log(error);
+        res.status(error.status || 500).json({ error: error.message || "internal server error" })
+
+    }
+}
+
+//list a specific course
+const courseDetails = async (req, res) => {
+    try {
+        //course id
+        const { courseId } = req.params;
+
+        const courseDetails = await courseDb.findById({ _id: courseId })
+        if (!courseDetails) {
+            return res.status(400).json({ error: "Course Not Found" })
+        }
+
+        return res.status(200).json(courseDetails)
+    } catch (error) {
+        console.log(error);
+        res.status(error.status || 500).json({ error: error.message || "internal server error" })
+    }
+}
+
+
+
 module.exports = {
-    create
+    create, listcourses, courseDetails
 }
