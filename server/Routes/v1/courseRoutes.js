@@ -1,4 +1,4 @@
-const { create,listcourses, courseDetails, updateCourse } = require('../../Controllers/courseController')
+const { create,listcourses, courseDetails, updateCourse, deleteCourse } = require('../../Controllers/courseController')
 const authAdmin = require('../../middlewares/authAdmin')
 const upload = require('../../middlewares/multer')
 
@@ -12,5 +12,7 @@ courseRouter.get("/listcourses",listcourses)
 courseRouter.get("/courseDetails/:courseId",courseDetails)
 //update a course
 courseRouter.put("/update/:courseId",authAdmin,upload.single("image"),updateCourse)
+//delete a course
+courseRouter.delete("/delete/:courseId",authAdmin,deleteCourse)
 
 module.exports = courseRouter

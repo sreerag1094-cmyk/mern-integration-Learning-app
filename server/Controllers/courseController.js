@@ -73,34 +73,48 @@ const courseDetails = async (req, res) => {
 }
 
 //update a course
-const updateCourse = async (req,res)=>{
+const updateCourse = async (req, res) => {
     try {
-        const {courseId} = req.params;
-        const {title,description,duration,price} = req.body
+        const { courseId } = req.params;
+        const { title, description, duration, price } = req.body
         let imageUrl;
 
         //check id has course
         let iscourseExist = await courseDb.findById(courseId)
         if (!iscourseExist) {
-            return res.status(400).json({ error:"Course Not Found"})
+            return res.status(400).json({ error: "Course Not Found" })
         }
         if (req.file) {
             const cloudinaryRes = await uploadToCloudinary(req.file.path)
-            imageUrl=cloudinaryRes
+            imageUrl = cloudinaryRes
         }
 
         //to update
-        const UpdatedCourse = await courseDb.findByIdAndUpdate(courseId,{title,description,duration,price, image:imageUrl },{new: true})
+        const UpdatedCourse = await courseDb.findByIdAndUpdate(courseId, { title, description, duration, price, image: imageUrl }, { new: true })
 
-        res.status(200).json({message:'course updated',UpdatedCourse})
+        res.status(200).json({ message: 'course updated', UpdatedCourse })
 
+    } catch (error) {
+        console.log(error);
+        res.status(error.status || 500).json({ error: error.message || "internal server error" })
+    }
+}
 
-
+//delete
+const deleteCourse = async (req,res) => {
+    try {
+        const { courseId } = req.params
+        const deleteCourse = await courseDb.findByIdAndDelete(courseId)
+        if (!deleteCourse) {
+            return res.status(400).json({error:"Course Not Found"})
+        }
+        res.status(200).json({message:"course Deleted"})
 
 
     } catch (error) {
-         console.log(error);
+        console.log(error);
         res.status(error.status || 500).json({ error: error.message || "internal server error" })
+    
     }
 }
 
@@ -109,5 +123,6 @@ module.exports = {
     create,
     listcourses,
     courseDetails,
-    updateCourse
+    updateCourse,
+    deleteCourse
 }
